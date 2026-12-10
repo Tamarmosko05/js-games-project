@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הכה בחפרפרת</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/whack.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>🔨 הכה בחפרפרת</h1>
+        <a href="dashboard.html"><button class="btn btn-secondary">חזרה לדף הבית</button></a>
+    </nav>
+
+    <div class="container" style="text-align: center;">
+        <!-- פאנל שליטה: בחירת רמת קושי, כפתור התחלה, ניקוד וזמן -->
+        <div class="game-controls">
+            <label for="difficulty">רמת קושי:</label>
+            <select id="difficulty">
+                <option value="1000">קל (איטי)</option>
+                <option value="700" selected>בינוני</option>
+                <option value="450">קשה (מהיר!)</option>
+            </select>
+
+            <button id="startBtn" class="btn btn-primary">התחל משחק</button>
+
+            <div class="stat-box">ניקוד: <span id="score">0</span></div>
+            <div class="stat-box">זמן: <span id="timeLeft">30</span> שניות</div>
+        </div>
+
+        <!-- לוח 9 החורים (נוצר ב-HTML ומנוהל ב-JS) -->
+        <div class="board" id="board">
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+            <div class="hole"><div class="mole">🐹</div></div>
+        </div>
+
+        <div id="gameMessage" class="message" style="max-width: 400px; margin: 20px auto;"></div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/whack.js"></script>
+</body>
+</html>

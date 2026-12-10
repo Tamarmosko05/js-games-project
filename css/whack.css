@@ -1,0 +1,75 @@
+/* עיצוב אזור השליטה והמידע של המשחק */
+.game-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    background-color: #292942;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.game-controls select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #1e1e2f;
+    color: white;
+    font-size: 15px;
+}
+
+.stat-box {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+/* לוח המשחק - 3 על 3 */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    gap: 20px;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* כל חור בלוח */
+.hole {
+    width: 120px;
+    height: 120px;
+    background-color: #1a1a2e;
+    border: 4px solid #3a3a5c;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden; /* מסתיר את החפרפרת כשהיא למטה */
+    cursor: pointer;
+    box-shadow: inset 0 10px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* החפרפרת עצמה - מוסתרת מתחת לחור כברירת מחדל */
+.mole {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    position: absolute;
+    top: 100%; /* מתחילה מחוץ לחור למטה */
+    left: 0;
+    transition: top 0.15s ease-out; /* אנימציה חלקה של קפיצה למעלה ולמטה */
+    user-select: none; /* מונע סימון טקסט בלחיצה מהירה */
+}
+
+/* כשהמחלקה up נוספת ב-JS, החפרפרת קופצת למעלה */
+.hole.up .mole {
+    top: 0;
+}
+
+/* אפקט קצר כשפוגעים בחפרפרת */
+.hole.hit {
+    border-color: #00ff88;
+    background-color: rgba(0, 255, 136, 0.2);
+}
