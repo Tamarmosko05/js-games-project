@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מרכז המשחקים - כניסה ורישום</title>
+    <!-- חיבור לקובץ העיצוב -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="auth-card">
+        <h1 style="text-align: center; color: #00d4ff; margin-top: 0;">🎮 מרכז המשחקים</h1>
+
+        <!-- לשוניות למעבר בין טופס כניסה לטופס רישום -->
+        <div class="tabs">
+            <button id="showLoginBtn" class="tab-btn active">התחברות</button>
+            <button id="showRegisterBtn" class="tab-btn">הרשמה</button>
+        </div>
+
+        <!-- טופס התחברות -->
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginUsername">שם משתמש:</label>
+                <input type="text" id="loginUsername" required placeholder="הכנס שם משתמש">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">סיסמה:</label>
+                <input type="password" id="loginPassword" required placeholder="הכנס סיסמה">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">התחבר</button>
+        </form>
+
+        <!-- טופס הרשמה (מוסתר בהתחלה באמצעות display: none) -->
+        <form id="registerForm" style="display: none;">
+            <div class="form-group">
+                <label for="regFullName">שם מלא:</label>
+                <input type="text" id="regFullName" required placeholder="לדוגמה: תמר מושקוביץ">
+            </div>
+            <div class="form-group">
+                <label for="regUsername">שם משתמש:</label>
+                <input type="text" id="regUsername" required placeholder="בחר שם משתמש">
+            </div>
+            <div class="form-group">
+                <label for="regEmail">אימייל:</label>
+                <input type="email" id="regEmail" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">סיסמה (לפחות 4 תווים):</label>
+                <input type="password" id="regPassword" required minlength="4" placeholder="בחר סיסמה">
+            </div>
+            <div class="form-group">
+                <label for="regConfirmPassword">אימות סיסמה:</label>
+                <input type="password" id="regConfirmPassword" required placeholder="הקלד שוב את הסיסמה">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">צור חשבון</button>
+        </form>
+
+        <!-- אזור להצגת הודעות שגיאה או הצלחה -->
+        <div id="authMessage" class="message"></div>
+    </div>
+
+    <!-- חיבור לקבצי ה-JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

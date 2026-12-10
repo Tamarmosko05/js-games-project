@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מרכז המשחקים - דף הבית</title>
+    <!-- שימי לב ל-../ כי הקובץ נמצא בתוך תיקיית html -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- סרגל עליון עם שם המשתמש המחובר וכפתור התנתקות -->
+    <nav class="navbar">
+        <h1>🎮 מרכז המשחקים</h1>
+        <div>
+            <span id="welcomeUser" style="margin-left: 15px; font-weight: bold;"></span>
+            <button id="logoutBtn" class="btn btn-danger">התנתק</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>בחר משחק:</h2>
+
+        <!-- רשת המשחקים: 2 עובדים והיתר "בפיתוח" לפי דרישות הפרויקט -->
+        <div class="games-grid">
+            <!-- משחק 1: תנועה ואנימציות + רמות קושי -->
+            <div class="game-card">
+                <h3>🔨 הכה בחפרפרת</h3>
+                <p>תפוס את החפרפרות לפני שהן נעלמות! כולל 3 רמות קושי.</p>
+                <a href="whack.html"><button class="btn btn-primary">שחק עכשיו</button></a>
+            </div>
+
+            <!-- משחק 2: לוגיקה פנימית + תצוגה משתנה -->
+            <div class="game-card">
+                <h3>🔤 וורדל (Wordle)</h3>
+                <p>נחש את המילה הסודית בת 5 אותיות ב-6 ניסיונות.</p>
+                <a href="wordle.html"><button class="btn btn-primary">שחק עכשיו</button></a>
+            </div>
+
+            <!-- משחקים בפיתוח -->
+            <div class="game-card locked">
+                <span class="badge">עדיין בפיתוח</span>
+                <h3>🃏 משחק הזיכרון</h3>
+                <p>מצא את כל הזוגות התואמים במינימום מהלכים.</p>
+                <button class="btn btn-secondary" disabled>בקרוב...</button>
+            </div>
+
+            <div class="game-card locked">
+                <span class="badge">עדיין בפיתוח</span>
+                <h3>🐍 סנייק (Snake)</h3>
+                <p>אסוף תפוחים והגדל את הנחש בלי להיתקע בקיר.</p>
+                <button class="btn btn-secondary" disabled>בקרוב...</button>
+            </div>
+        </div>
+
+        <!-- אזור סטטיסטיקה: היסטוריה אישית + טבלת שיאים של כל המשתמשים -->
+        <div class="stats-section">
+            <div class="panel">
+                <h3>📊 הפעילויות האחרונות שלך (ניקוד כולל: <span id="userTotalScore">0</span>)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>משחק</th>
+                            <th>ניקוד</th>
+                            <th>תאריך</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userHistoryTable">
+                        <!-- יתמלא דינמית באמצעות JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="panel">
+                <h3>🏆 טבלת שיאים (כל המשתמשים)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>מקום</th>
+                            <th>שם משתמש</th>
+                            <th>ניקוד כולל</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardTable">
+                        <!-- יתמלא דינמית באמצעות JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
