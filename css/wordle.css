@@ -1,0 +1,66 @@
+/* לוח המשחק: 6 שורות של 5 משבצות */
+.wordle-board {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 10px;
+    max-width: 340px;
+    margin: 20px auto;
+}
+
+.wordle-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+/* כל משבצת אות */
+.tile {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #4a4a6a;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    background-color: #1e1e2f;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* צבעי המשוב לפי חוקי וורדל */
+.tile.correct {
+    background-color: #2ecc71; /* ירוק: אות נכונה במקום הנכון */
+    border-color: #2ecc71;
+    color: #1e1e2f;
+}
+
+.tile.present {
+    background-color: #f1c40f; /* צהוב: אות קיימת במילה אבל במקום אחר */
+    border-color: #f1c40f;
+    color: #1e1e2f;
+}
+
+.tile.absent {
+    background-color: #4a4a6a; /* אפור: האות לא קיימת במילה */
+    border-color: #4a4a6a;
+}
+
+/* אזור הקלדת הניחוש */
+.guess-area {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.guess-area input {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 2px solid #00d4ff;
+    background-color: #1e1e2f;
+    color: white;
+    text-align: center;
+    width: 200px;
+}

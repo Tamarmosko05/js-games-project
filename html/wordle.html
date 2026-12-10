@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>וורדל (Wordle)</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/wordle.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>🔤 וורדל (Wordle)</h1>
+        <a href="dashboard.html"><button class="btn btn-secondary">חזרה לדף הבית</button></a>
+    </nav>
+
+    <div class="container" style="text-align: center;">
+        <p>נחשי את המילה הסודית בת <strong>5 אותיות בעברית</strong> ב-6 ניסיונות.</p>
+        <p style="font-size: 14px; color: #ccc;">
+            🟩 אות במקום הנכון | 🟨 אות קיימת במקום אחר | ⬜ אות לא קיימת
+        </p>
+
+        <!-- הלוח ייבנה כאן דינמית באמצעות JS -->
+        <div id="wordleBoard" class="wordle-board"></div>
+
+        <!-- טופס הקלדת ניחוש -->
+        <form id="guessForm" class="guess-area">
+            <input type="text" id="guessInput" maxlength="5" placeholder="הקלד 5 אותיות" autocomplete="off" required>
+            <button type="submit" id="guessBtn" class="btn btn-primary">נחש</button>
+        </form>
+
+        <div id="wordleMessage" class="message" style="max-width: 400px; margin: 20px auto;"></div>
+
+        <button id="restartBtn" class="btn btn-secondary" style="margin-top: 15px; display: none;">משחק חדש</button>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/wordle.js"></script>
+</body>
+</html>
